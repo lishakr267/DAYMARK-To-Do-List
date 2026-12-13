@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Daymark - A beautiful and simple way to organise your day.">
+
+    <title>DAYMARK — Your Day, Your Way</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="#" class="brand">
+                <span class="brand-mark">d.</span>
+                <span>daymark</span>
+            </a>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">WORKSPACE</p>
+
+                <nav class="navigation" aria-label="Task filters">
+
+                    <button class="nav-link active" data-filter="all">
+                        <span class="nav-icon">◫</span>
+                        <span>All tasks</span>
+                        <span class="nav-count" id="all-count">0</span>
+                    </button>
+
+                    <button class="nav-link" data-filter="pending">
+                        <span class="nav-icon">◷</span>
+                        <span>In progress</span>
+                        <span class="nav-count" id="pending-count">0</span>
+                    </button>
+
+                    <button class="nav-link" data-filter="completed">
+                        <span class="nav-icon">✓</span>
+                        <span>Completed</span>
+                        <span class="nav-count" id="completed-count">0</span>
+                    </button>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-message">
+                    <span class="sparkle">✦</span>
+                    <p>Small steps.<br><strong>Big progress.</strong></p>
+                </div>
+
+                <p class="sidebar-credit">MAKE TODAY COUNT.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <strong>My day</strong>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="status-dot"></span>
+                    <span>YOUR PERSONAL SPACE</span>
+                </div>
+            </header>
+
+
+            <!-- Welcome section -->
+            <section class="welcome-section">
+
+                <div class="welcome-copy">
+                    <p class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        YOUR DAILY SPACE
+                    </p>
+
+                    <h1>Make room for<br><span>what matters.</span></h1>
+
+                    <p class="welcome-description">
+                        A little focus goes a long way.
+                    </p>
+
+                    <div class="date-label" id="current-date"></div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-card-top">
+                        <span>DAILY PROGRESS</span>
+                        <span class="progress-sparkle">✦</span>
+                    </div>
+
+                    <div class="progress-value">
+                        <span id="progress-percent">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+
+                    <p id="progress-message">Your day is ready to begin.</p>
+                </div>
+
+                <div class="decoration decoration-one"></div>
+                <div class="decoration decoration-two"></div>
+
+            </section>
+
+
+            <!-- Task creation -->
+            <section class="task-creation">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">GET STARTED</p>
+                        <h2>What's on your mind?</h2>
+                    </div>
+
+                    <span class="heading-star">✳</span>
+                </div>
+
+                <form id="task-form" class="task-form">
+
+                    <span class="input-plus">+</span>
+
+                    <input
+                        type="text"
+                        id="task-input"
+                        placeholder="Add something you want to accomplish..."
+                        maxlength="100"
+                        autocomplete="off"
+                        aria-label="Enter a new task"
+                        required
+                    >
+
+                    <button type="submit" id="add-task-btn">
+                        Add task <span>↗</span>
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Tasks -->
+            <section class="task-workspace">
+
+                <div class="task-heading">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR WORKSPACE</p>
+                        <h2>Your tasks <span id="task-total">0</span></h2>
+                    </div>
+
+                    <span class="task-heading-note">ONE THING AT A TIME.</span>
+
+                </div>
+
+
+                <div class="filter-bar" role="group" aria-label="Filter tasks">
+
+                    <button class="filter-button active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-button" data-filter="pending">
+                        In progress
+                    </button>
+
+                    <button class="filter-button" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <div class="task-list" id="task-list" aria-live="polite">
+
+                    <!-- JavaScript adds task cards here -->
+
+                </div>
+
+
+                <div class="empty-state" id="empty-state">
+
+                    <div class="empty-icon">✳</div>
+
+                    <h3>Your space is clear.</h3>
+
+                    <p>Add your first task and make today count.</p>
+
+                </div>
+
+            </section>
+
+
+            <footer class="main-footer">
+                <span>DAYMARK © 2026</span>
+                <span>DESIGNED FOR YOUR EVERYDAY.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
