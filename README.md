@@ -49,10 +49,10 @@ No additional packages or frameworks are required.
 ## 📸 Screenshots
 
 ### Home Interface
-![DAYMARK Home Interface](./screenshots\daymark-home.png)
+![DAYMARK Home Interface]
 
 ### Task Management
-![DAYMARK Task Management](./screenshots\daymark-tasks.png)
+![DAYMARK Task Management]
 
 ## 💡 Project Objective
 
